@@ -1,0 +1,65 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.3">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-TW"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;極速抽籤分組器&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-gray-100 min-h-screen flex items-center justify-center p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bg-white max-w-xl w-full rounded-3xl p-8 shadow-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 class="text-3xl font-bold text-center text-gray-800 mb-6"&gt;🎯 20人5色分組&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;textarea id="names" class="w-full h-40 p-4 rounded-xl bg-gray-50 border-2 border-gray-100 focus:border-indigo-500 outline-none transition-all text-gray-600 mb-4"&gt;人名1</p>
+<p class="p1">人名2</p>
+<p class="p1">人名3</p>
+<p class="p1">人名4</p>
+<p class="p1">人名5</p>
+<p class="p1">人名6</p>
+<p class="p1">人名7</p>
+<p class="p1">人名8</p>
+<p class="p1">人名9</p>
+<p class="p1">人名10</p>
+<p class="p1">人名11</p>
+<p class="p1">人名12</p>
+<p class="p1">人名13</p>
+<p class="p1">人名14</p>
+<p class="p1">人名15</p>
+<p class="p1">人名16</p>
+<p class="p1">人名17</p>
+<p class="p1">人名18</p>
+<p class="p1">人名19</p>
+<p class="p1">人名20&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="go()" class="w-full bg-black text-white font-bold py-4 rounded-xl shadow-lg transform active:scale-95 transition-all mb-8"&gt;一鍵隨機分組 ⚡&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="res" class="grid grid-cols-1 gap-3"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function go() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const list = document.getElementById('names').value.trim().split('\n').filter(t =&gt; t.trim());</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (list.length !== 20) return alert(`目前人數：${list.length}，請填滿 20 人`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>list.sort(() =&gt; Math.random() - 0.5);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const groups = [{n:'紅組', c:'bg-red-500'}, {n:'黃組', c:'bg-amber-400'}, {n:'藍組', c:'bg-blue-500'}, {n:'青組', c:'bg-emerald-400'}, {n:'紫組', c:'bg-purple-500'}];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('res').innerHTML = groups.map((g, i) =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="${g.c} p-4 rounded-xl text-white flex justify-between items-center shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="font-black text-lg"&gt;${g.n}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="font-medium"&gt;${list.slice(i*4, i*4+4).join('、')}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
